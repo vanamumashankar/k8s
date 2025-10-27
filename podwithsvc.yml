@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: podwithsvc
+  lables:
+    app: httpds
+spec:
+  containers:
+    - name: httpdpodsvc 
+      image: httpd
+      ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: throughsvc
+spec:
+  type: ClusterIP #no
+  selector: 
+    app: httpds
+  ports:
+  - port: 80 
+    targetPort: 80 
+  

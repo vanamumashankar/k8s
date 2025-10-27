@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: daemonset-pod
+spec:
+  selector:
+    matchLabels:
+      app: f1
+  template:
+    metadata:
+      labels: 
+        app: f1
+    spec: 
+      conatiners:
+        - name: httpd-container
+          image: httpd
+          ports:
+            - conatinersPort: 80
+---
+apiVersion: v1 
+kind: Service
+metadata:
+  name: daemonset-pod-service
+spec:
+  type: NodePort
+  selector:
+    matchLabels:
+      app: f1
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 32313
